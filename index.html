@@ -3,21 +3,79 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b1220">
-<meta name="description" content="NIFTY options analysis and decision-support workspace.">
+<meta name="theme-color" content="#08111f">
+<meta name="description" content="NIFTY options intelligence and decision-support workspace.">
 <link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./styles.css">
 <title>NIFTY Option Intelligence</title>
 </head>
 <body>
-<main class="app">
-<header><div><small>MARKET DECISION SUPPORT</small><h1>NIFTY <span>Intelligence</span></h1></div><button id="theme" aria-label="Toggle theme">◐</button></header>
-<div class="notice"><b>PROTOTYPE MODE</b><p>Sample values only · Not live market data · Not a trading recommendation</p></div>
-<section><small>MARKET SNAPSHOT · ILLUSTRATIVE</small><h2>Market overview</h2><div class="spot"><span>NIFTY 50</span><strong>25,280.40</strong><em>+0.42% sample move</em></div>
-<div class="grid"><article><small>Market bias</small><b>Neutral</b><small>Demo assessment</small></article><article><small>Volatility</small><b>Low</b><small>Illustrative context</small></article><article><small>Put/Call ratio</small><b>0.65</b><small>Sample value</small></article><article><small>Max pain</small><b>25,400</b><small>Sample value</small></article></div></section>
-<section><small>OPTIONS COMPARISON</small><h2>ATM watch · 25,300</h2><div class="grid"><article><label>CALL · CE</label><b>25,300 CE</b><p>Delta <strong>+0.46</strong></p><p>Gamma <strong>0.0015</strong></p><p>Theta <strong>−10.52</strong></p><p>Vega <strong>11.75</strong></p></article><article><label>PUT · PE</label><b>25,300 PE</b><p>Delta <strong>−0.53</strong></p><p>Gamma <strong>0.0015</strong></p><p>Theta <strong>−10.52</strong></p><p>Vega <strong>11.75</strong></p></article></div></section>
-<section class="signal"><small>SIGNAL CENTRE</small><h2>WAIT</h2><b>NO VALIDATED SIGNAL</b><p>Live market data is not connected. No trade call will be generated from sample values.</p><div class="grid"><article>Entry <b>—</b></article><article>Target <b>—</b></article><article>Stop-loss <b>—</b></article><article>Validity <b>—</b></article></div></section>
-<section><small>DEVELOPMENT STATUS</small><h2>Platform readiness</h2><p>Mobile-first interface <b class="good">Created</b></p><p>Live market data <b>Not connected</b></p><p>Signal validation <b>Pending</b></p><p>Android notifications <b>Pending</b></p></section>
-<footer>Decision support only · Options trading involves substantial risk.</footer>
-</main><script src="./app.js"></script>
+<div class="app-shell">
+<header class="topbar">
+  <a class="brand" href="#overview" aria-label="NIFTY Option Intelligence home"><span class="brand-mark">N</span><span><small>MARKET DECISION SUPPORT</small><strong>NIFTY <em>INTELLIGENCE</em></strong></span></a>
+  <button class="icon-btn" id="themeToggle" aria-label="Toggle colour theme" title="Toggle theme">◐</button>
+</header>
+<div class="demo-banner"><span class="pulse"></span><div><strong>DEMO ENVIRONMENT</strong><small>Illustrative values only · Live market data is not connected</small></div><span class="demo-tag">PAPER MODE</span></div>
+<main>
+<section class="view active" id="overview" data-view="overview">
+  <div class="page-heading"><div><small class="kicker">MARKET SNAPSHOT</small><h1>Market overview</h1><p>One place to read the market before evaluating an option.</p></div><span class="market-pill"><i></i> DEMO</span></div>
+  <article class="spot-card">
+    <div class="spot-top"><span>NIFTY 50 <small>ILLUSTRATIVE SNAPSHOT</small></span><span class="market-time">Sample session</span></div>
+    <div class="spot-number">25,280.40</div><div class="spot-change">+105.60 <span>(+0.42%)</span> <small>sample move</small></div>
+    <div class="chart" aria-label="Decorative illustrative price trend"><svg viewBox="0 0 320 74" preserveAspectRatio="none" role="img"><defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#65a6ff" stop-opacity=".25"/><stop offset="1" stop-color="#65a6ff" stop-opacity="0"/></linearGradient></defs><path class="chart-fill" d="M0 58 C20 54 24 39 43 45 S68 57 88 38 S116 44 136 31 S158 38 177 27 S202 43 221 30 S249 32 267 18 S294 25 320 8 L320 74 L0 74Z"/><path class="chart-line" d="M0 58 C20 54 24 39 43 45 S68 57 88 38 S116 44 136 31 S158 38 177 27 S202 43 221 30 S249 32 267 18 S294 25 320 8"/></svg></div>
+    <div class="spot-foot"><span>Trend <b>Illustrative upward</b></span><span>Source <b>Demo data</b></span></div>
+  </article>
+  <div class="section-title"><div><small class="kicker">QUICK READ</small><h2>Market context</h2></div><span class="subtle">Sample values</span></div>
+  <div class="metric-grid">
+    <article class="metric"><span>Market bias</span><strong>Neutral</strong><small>Demo assessment</small></article>
+    <article class="metric"><span>Volatility</span><strong>Low</strong><small>Illustrative context</small></article>
+    <article class="metric"><span>Put / Call ratio</span><strong>0.65</strong><small>Sample value</small></article>
+    <article class="metric"><span>Max pain</span><strong>25,400</strong><small>Sample value</small></article>
+  </div>
+  <article class="signal-summary"><div><small class="kicker">SIGNAL CENTRE</small><h2>WAIT</h2><p>No validated opportunity is available. This prototype does not generate live trade calls.</p></div><span class="status-chip">NO LIVE SIGNAL</span><button class="text-btn" data-go="signals">View signal centre →</button></article>
+  <div class="section-title"><div><small class="kicker">WORKSPACE</small><h2>Quick access</h2></div></div>
+  <div class="quick-grid"><button data-go="options"><span>◈</span><b>Option chain</b><small>Compare CE and PE</small></button><button data-go="signals"><span>⌁</span><b>Signal centre</b><small>Decision status</small></button><button data-go="history"><span>◷</span><b>Signal history</b><small>Recorded outcomes</small></button><button data-go="settings"><span>⚙</span><b>Settings</b><small>App preferences</small></button></div>
+</section>
+
+<section class="view" id="options" data-view="options">
+  <div class="page-heading"><div><small class="kicker">OPTIONS INTELLIGENCE</small><h1>Option watch</h1><p>Illustrative ATM comparison. No live option quotes.</p></div><span class="market-pill">DEMO</span></div>
+  <article class="info-strip"><b>Expiry and strike are sample placeholders</b><span>29 Dec · ATM reference 25,300</span></article>
+  <div class="section-title"><div><small class="kicker">ATM COMPARISON</small><h2>Call vs Put</h2></div><span class="subtle">Strike 25,300</span></div>
+  <div class="option-cards">
+    <article class="option-card call"><div class="option-head"><span>CALL OPTION</span><b>CE</b></div><h3>25,300 CE</h3><div class="greek"><span>Delta</span><b>+0.46</b></div><div class="greek"><span>Gamma</span><b>0.0015</b></div><div class="greek"><span>Theta</span><b>−10.52</b></div><div class="greek"><span>Vega</span><b>11.75</b></div></article>
+    <article class="option-card put"><div class="option-head"><span>PUT OPTION</span><b>PE</b></div><h3>25,300 PE</h3><div class="greek"><span>Delta</span><b>−0.53</b></div><div class="greek"><span>Gamma</span><b>0.0015</b></div><div class="greek"><span>Theta</span><b>−10.52</b></div><div class="greek"><span>Vega</span><b>11.75</b></div></article>
+  </div>
+  <div class="section-title"><div><small class="kicker">DATA CHECKLIST</small><h2>Inputs required for scanning</h2></div></div>
+  <div class="check-list"><div><span>Spot and futures movement</span><b class="pending">Not connected</b></div><div><span>Option LTP and bid / ask</span><b class="pending">Not connected</b></div><div><span>Volume and open interest</span><b class="pending">Not connected</b></div><div><span>Greeks and implied volatility</span><b class="pending">Not connected</b></div></div>
+</section>
+
+<section class="view" id="signals" data-view="signals">
+  <div class="page-heading"><div><small class="kicker">DECISION ENGINE</small><h1>Signal centre</h1><p>Only validated conditions should produce an actionable signal.</p></div></div>
+  <article class="main-signal"><div class="signal-label">CURRENT STATUS</div><div class="wait-word">WAIT</div><span class="status-chip">NO VALIDATED SIGNAL</span><p>Live data and the validated signal engine are not connected. No entry, target or stop-loss is being recommended.</p><div class="trade-levels"><div><small>Entry</small><b>—</b></div><div><small>Target</small><b>—</b></div><div><small>Stop-loss</small><b>—</b></div><div><small>Validity</small><b>—</b></div></div></article>
+  <div class="section-title"><div><small class="kicker">SIGNAL RULE</small><h2>What the engine must confirm</h2></div></div>
+  <div class="check-list"><div><span>Underlying price momentum</span><b>Required</b></div><div><span>Option premium confirmation</span><b>Required</b></div><div><span>Liquidity and spread check</span><b>Required</b></div><div><span>Greek / IV context</span><b>Required</b></div><div><span>Risk and reward validation</span><b>Required</b></div></div>
+</section>
+
+<section class="view" id="history" data-view="history">
+  <div class="page-heading"><div><small class="kicker">TRACK RECORD</small><h1>Signal history</h1><p>Past signals and outcomes will be recorded here after testing begins.</p></div></div>
+  <article class="empty-state"><span>◷</span><h2>No signal records yet</h2><p>There are no live or paper-trade signals to display. Sample dashboard values are not recorded as trades.</p></article>
+  <div class="section-title"><div><small class="kicker">FUTURE ANALYTICS</small><h2>Performance measures</h2></div></div>
+  <div class="metric-grid"><article class="metric"><span>Total signals</span><strong>—</strong><small>Awaiting records</small></article><article class="metric"><span>Win rate</span><strong>—</strong><small>Not calculated</small></article><article class="metric"><span>Avg. R multiple</span><strong>—</strong><small>Not calculated</small></article><article class="metric"><span>Max drawdown</span><strong>—</strong><small>Not calculated</small></article></div>
+</section>
+
+<section class="view" id="settings" data-view="settings">
+  <div class="page-heading"><div><small class="kicker">PREFERENCES</small><h1>Settings</h1><p>Prototype configuration and project information.</p></div></div>
+  <article class="settings-card"><div><b>Appearance</b><small>Choose a comfortable display theme.</small></div><button id="settingsTheme" class="secondary-btn">Toggle light / dark</button></article>
+  <article class="settings-card"><div><b>Market data connection</b><small>No provider is connected in this prototype.</small></div><span class="pending">Not connected</span></article>
+  <article class="settings-card"><div><b>Notifications</b><small>Push notifications will be configured after cloud scanning is ready.</small></div><span class="pending">Not configured</span></article>
+  <article class="settings-card"><div><b>Application mode</b><small>All displayed market values are illustrative.</small></div><span class="status-chip">DEMO ONLY</span></article>
+  <div class="safety-note"><b>Risk notice</b><p>This application is a decision-support project, not a guarantee of trading results. Options involve substantial risk. Never treat illustrative values as a live market signal.</p></div>
+  <p class="version">NIFTY Option Intelligence · Interface prototype v0.2</p>
+</section>
+</main>
+<nav class="bottom-nav" aria-label="Main navigation"><button class="nav-item active" data-go="overview"><span>⌂</span>Overview</button><button class="nav-item" data-go="options"><span>◈</span>Options</button><button class="nav-item" data-go="signals"><span>⌁</span>Signals</button><button class="nav-item" data-go="history"><span>◷</span>History</button><button class="nav-item" data-go="settings"><span>⚙</span>Settings</button></nav>
+<footer class="app-footer">Decision support only · Not investment advice · Demo data</footer>
+</div>
+<script src="./app.js"></script>
 </body></html>
